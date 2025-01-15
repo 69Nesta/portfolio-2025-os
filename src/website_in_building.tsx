@@ -27,7 +27,7 @@ const MobileView: React.FC = () => {
                         <label htmlFor="email-input">Entrez votre email pour être notifié !</label>
                         <input
                             type="email"
-                            placeholder="romeo@cheznestor.fr"
+                            placeholder="email@exemple.fr"
                             name={'email-input'}
                             id={'input-email-inscription'}
                             value={email}

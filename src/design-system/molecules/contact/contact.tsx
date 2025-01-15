@@ -43,29 +43,6 @@ export const Contact = () => {
             <div className={'contact-content-banner'}>
                 <ul>
                     <li>
-                        <a href={'mailto:romeo@cheznestor.fr'}>
-                            <svg width="22" height="21" viewBox="0 0 22 21" fill="none"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M7.54876 15.2976L9.86585 15.8493C10.8899 16.0932 10.8849 17.5521 9.85912 17.7888C9.73142 17.8182 9.6108 17.8726 9.50416 17.9488L8.33575 18.7834C7.67056 19.2585 6.93807 19.6315 6.16256 19.89L4.5067 20.442C4.39123 20.4805 4.2703 20.5001 4.14858 20.5001H3.91165C3.5657 20.5001 3.25857 20.2787 3.14917 19.9505C3.05655 19.6727 3.12241 19.3664 3.32107 19.1512L4.64817 17.7135C4.8805 17.4618 5.06999 17.1737 5.2091 16.8607L5.36498 16.51C5.55939 16.0726 5.8998 15.7164 6.32794 15.5023L6.49358 15.4195C6.82009 15.2562 7.19364 15.2131 7.54876 15.2976Z"
-                                    fill="white"/>
-                                <ellipse cx="11" cy="9.16667" rx="11" ry="8.66667" fill="white"/>
-                            </svg>
-                            message
-                        </a>
-                    </li>
-                    <li>
-                        <a href={'mailto:romeo@cheznestor.fr'}>
-                            <svg width="22" height="21" viewBox="0 0 22 21" fill="none"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M8.29043 7.04632L7.316 9.19008C7.14435 9.56769 7.20956 10.0108 7.4827 10.323C8.78982 11.8168 10.2367 13.1824 11.8035 14.401L11.9204 14.4919C12.2972 14.785 12.8192 14.8041 13.2163 14.5393L14.513 13.6748C15.201 13.2162 16.1002 13.2282 16.7757 13.705L19.5211 15.6429C20.4758 16.3168 20.4461 17.7424 19.4641 18.3759L18.5957 18.9362C17.0791 19.9147 15.177 20.0811 13.5136 19.3806C8.87664 17.4282 5.05543 13.9356 2.69501 9.49242L2.12302 8.41573C1.14088 6.567 1.43744 4.29907 2.8619 2.76503L3.46812 2.11218C4.23594 1.28529 5.57226 1.38308 6.21153 2.31293L8.11778 5.08566C8.51519 5.66371 8.58071 6.40771 8.29043 7.04632Z"
-                                    fill="white"/>
-                            </svg>
-                            telephone
-                        </a>
-                    </li>
-                    <li>
                         <a href={'https://linkedin.com/in/romeo-petit'} target={'_blank'}>
                             <svg width="18" height="19" viewBox="0 0 18 19" fill="none"
                                  xmlns="http://www.w3.org/2000/svg">
@@ -90,16 +67,10 @@ export const Contact = () => {
                 </ul>
             </div>
             <div className={'contact-content-body'}>
-                <div className={'contact-content-body-flex'}>
-                    <a href={'mailto:romeo@cheznestor.fr'} className={'card card-name'}>
-                        <h4>Telephone</h4>
-                        <span>romeo@cheznestor.fr</span>
-                    </a>
-                    <a href={'mailto:romeo@cheznestor.fr'} className={'card card-email'}>
-                        <h4>Email</h4>
-                        <span>romeo@cheznestor.fr</span>
-                    </a>
-                </div>
+                <a href={'mailto:romeo@cheznestor.fr'} className={'contact-content-body-full card card-email'}>
+                    <h4>Email</h4>
+                    <span>romeo@cheznestor.fr</span>
+                </a>
                 <div className={'contact-content-body-flex'}>
                     <a href={'https://linkedin.com/in/romeo-petit'} target={'_blank'} className={'card card-linkedin'}>
                         <h4>Linkedin</h4>
