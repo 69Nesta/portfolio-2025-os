@@ -1,4 +1,4 @@
-import { MouseEvent, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Toaster } from 'react-hot-toast';
 
@@ -49,41 +49,49 @@ const useDockGroups = (): DockItem[][] => {
 };
 
 /** Rubber-band selection on the empty desktop, like Finder. */
-const useSelectionZone = () => {
-    const zoneRef = useRef<HTMLDivElement | null>(null);
-    const start = useRef<{ x: number; y: number } | null>(null);
+const SelectionZone = () => {
+    const zoneRef = useRef<HTMLDivElement>(null);
 
-    const onMouseDown = (e: MouseEvent) => {
-        if (!(e.target as HTMLElement).classList.contains('apps-container')) return;
-        e.preventDefault();
-        start.current = { x: e.pageX, y: e.pageY };
-        if (zoneRef.current) zoneRef.current.style.display = 'flex';
-    };
+    useEffect(() => {
+        let start: { x: number; y: number } | null = null;
 
-    const onMouseMove = (e: MouseEvent) => {
-        const zone = zoneRef.current;
-        if (!start.current || !zone) return;
-        zone.style.left = `${Math.min(start.current.x, e.pageX)}px`;
-        zone.style.top = `${Math.min(start.current.y, e.pageY)}px`;
-        zone.style.width = `${Math.abs(e.pageX - start.current.x)}px`;
-        zone.style.height = `${Math.abs(e.pageY - start.current.y)}px`;
-    };
+        const onDown = (e: MouseEvent) => {
+            if (!(e.target as HTMLElement).classList.contains('apps-container')) return;
+            e.preventDefault();
+            start = { x: e.pageX, y: e.pageY };
+            if (zoneRef.current) zoneRef.current.style.display = 'flex';
+        };
+        const onMove = (e: MouseEvent) => {
+            const zone = zoneRef.current;
+            if (!start || !zone) return;
+            zone.style.left = `${Math.min(start.x, e.pageX)}px`;
+            zone.style.top = `${Math.min(start.y, e.pageY)}px`;
+            zone.style.width = `${Math.abs(e.pageX - start.x)}px`;
+            zone.style.height = `${Math.abs(e.pageY - start.y)}px`;
+        };
+        const onUp = () => {
+            start = null;
+            if (zoneRef.current)
+                Object.assign(zoneRef.current.style, { display: 'none', left: '0', top: '0', width: '0', height: '0' });
+        };
 
-    const onMouseUp = () => {
-        start.current = null;
-        const zone = zoneRef.current;
-        if (!zone) return;
-        Object.assign(zone.style, { display: 'none', left: '0', top: '0', width: '0', height: '0' });
-    };
+        document.addEventListener('mousedown', onDown);
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+        return () => {
+            document.removeEventListener('mousedown', onDown);
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+        };
+    }, []);
 
-    return { zoneRef, onMouseDown, onMouseMove, onMouseUp };
+    return <div id="select-zone" ref={zoneRef}></div>;
 };
 
 const Desktop = () => {
     const { t } = useTranslation();
     const desktop = useDesktop();
     const dockGroups = useDockGroups();
-    const selection = useSelectionZone();
 
     // ⌘K / Ctrl+K opens Spotlight, Escape closes it
     useEffect(() => {
@@ -99,7 +107,7 @@ const Desktop = () => {
         return () => window.removeEventListener('keydown', onKey);
     }, [desktop]);
 
-    return <div id="app" onMouseMove={selection.onMouseMove} onMouseUp={selection.onMouseUp} onMouseDown={selection.onMouseDown}>
+    return <div id="app">
         <WindowServer />
 
         <main className="apps-container">
@@ -125,7 +133,7 @@ const Desktop = () => {
             })}
         </main>
 
-        <div id="select-zone" ref={selection.zoneRef}></div>
+        <SelectionZone />
 
         <Dock groups={dockGroups} />
 

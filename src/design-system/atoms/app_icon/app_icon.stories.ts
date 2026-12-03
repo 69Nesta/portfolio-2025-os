@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppIcon } from './app_icon.tsx';
 import WhatsWeb from './icons/WhatsWeb.svg';
 

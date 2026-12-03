@@ -1,5 +1,7 @@
 import { createContext, PropsWithChildren, useCallback, useContext, useMemo, useReducer } from 'react';
 
+import { sendToTerminal } from './terminalBus.ts';
+
 /** Fixed apps, plus one window per project: `project:<slug>`. */
 export type AppWindowId = 'projects' | 'terminal' | 'contact' | 'about' | 'cv';
 export type WindowId = AppWindowId | `project:${string}`;
@@ -20,8 +22,6 @@ interface DesktopState {
     nextSlot: number;
     spotlight: boolean;
     screen: Screen;
-    /** Bumped to ask an open terminal to run a command (e.g. "help" from the Help menu). */
-    terminalCommand: { command: string; nonce: number } | null;
 }
 
 type Action =
@@ -33,8 +33,7 @@ type Action =
     | { type: 'closeAll' }
     | { type: 'restoreAll' }
     | { type: 'spotlight'; open: boolean }
-    | { type: 'screen'; screen: Screen }
-    | { type: 'terminalCommand'; command: string };
+    | { type: 'screen'; screen: Screen };
 
 const reducer = (state: DesktopState, action: Action): DesktopState => {
     switch (action.type) {
@@ -82,11 +81,6 @@ const reducer = (state: DesktopState, action: Action): DesktopState => {
             return { ...state, spotlight: action.open };
         case 'screen':
             return { ...state, screen: action.screen, spotlight: false };
-        case 'terminalCommand':
-            return {
-                ...state,
-                terminalCommand: { command: action.command, nonce: (state.terminalCommand?.nonce ?? 0) + 1 },
-            };
     }
 };
 
@@ -120,7 +114,6 @@ export const DesktopProvider = ({ children, initial = initialWindows }: PropsWit
         nextSlot: initial.length,
         spotlight: false,
         screen: 'on' as Screen,
-        terminalCommand: null,
     }));
 
     const open = useCallback((id: WindowId) => dispatch({ type: 'open', id }), []);
@@ -148,7 +141,7 @@ export const DesktopProvider = ({ children, initial = initialWindows }: PropsWit
             setScreen: (screen) => dispatch({ type: 'screen', screen }),
             runInTerminal: (command) => {
                 open('terminal');
-                dispatch({ type: 'terminalCommand', command });
+                sendToTerminal(command);
             },
         };
     }, [state, open, close, minimize]);

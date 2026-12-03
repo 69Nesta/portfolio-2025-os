@@ -1,5 +1,5 @@
 import './style.scss';
-import { KeyboardEvent, PropsWithChildren, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { KeyboardEvent, PropsWithChildren, ReactNode, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { buildFs, commonPrefix, completePath, displayPath, FsNode, getNode, resolvePath } from './fs.ts';
@@ -7,6 +7,7 @@ import { GITHUB_URL, LINKEDIN_URL, projects } from '#/data/projects.ts';
 import { currentLanguage, LANGUAGES, setLanguage, type Language } from '#/i18n/index.ts';
 import { useDesktop, type AppWindowId } from '#/desktop/DesktopContext.tsx';
 import { openUrl } from '#/desktop/utils.ts';
+import { subscribeTerminal } from '#/desktop/terminalBus.ts';
 
 type Color = 'white' | 'gray' | 'red' | 'blue' | 'green' | 'yellow' | 'cyan' | 'purple';
 
@@ -57,8 +58,7 @@ const LINK_ALIASES: Record<string, string> = {
     github: GITHUB_URL, linkedin: LINKEDIN_URL,
 };
 
-// Last command received from the menus, kept across mounts so it only runs once.
-let handledExternalNonce = 0;
+let nextEntryId = 0;
 
 const treeLines = (node: FsNode, prefix = ''): ReactNode[] => {
     if (node.type !== 'dir') return [];
@@ -79,9 +79,8 @@ export const Terminal = () => {
     const { t } = useTranslation();
     const desktop = useDesktop();
 
-    const idRef = useRef(0);
     const [entries, setEntries] = useState<Entry[]>(() => [
-        { id: idRef.current++, cwd: '~', command: null, output: <WelcomeMessage /> },
+        { id: nextEntryId++, cwd: '~', command: null, output: <WelcomeMessage /> },
     ]);
     const [cwd, setCwd] = useState<string[]>([]);
     const [input, setInput] = useState('');
@@ -96,7 +95,7 @@ export const Terminal = () => {
     }, [entries]);
 
     const push = useCallback((command: string | null, output: ReactNode, at = cwd) => {
-        setEntries((prev) => [...prev, { id: idRef.current++, cwd: displayPath(at), command, output }]);
+        setEntries((prev) => [...prev, { id: nextEntryId++, cwd: displayPath(at), command, output }]);
     }, [cwd]);
 
     const err = (msg: string) => <C c="red">{msg}</C>;
@@ -261,13 +260,8 @@ export const Terminal = () => {
     }, [push, run]);
 
     // Commands sent from the menu bar (Help > Terminal help…)
-    useEffect(() => {
-        const ext = desktop.terminalCommand;
-        if (!ext || ext.nonce <= handledExternalNonce) return;
-        handledExternalNonce = ext.nonce;
-        submit(ext.command);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [desktop.terminalCommand]);
+    const onExternalCommand = useEffectEvent((command: string) => submit(command));
+    useEffect(() => subscribeTerminal(onExternalCommand), []);
 
     const complete = () => {
         const tokens = input.split(' ');
