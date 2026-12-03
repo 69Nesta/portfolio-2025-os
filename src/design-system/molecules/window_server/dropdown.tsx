@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { useLiquidGlass } from '#/desktop/glass.ts';
+
 export type MenuEntry =
     | 'separator'
     | { header: string }
@@ -11,8 +13,10 @@ interface DropdownProps {
     onClose: () => void;
 }
 
-export const Dropdown = ({ entries, align = 'left', onClose }: DropdownProps) => (
-    <div className={`menu-dropdown ${align}`} role="menu">
+export const Dropdown = ({ entries, align = 'left', onClose }: DropdownProps) => {
+    const ref = useLiquidGlass<HTMLDivElement>({ radius: 14, bevel: 10, scale: 18 });
+
+    return <div className={`menu-dropdown ${align}`} role="menu" ref={ref}>
         {entries.map((entry, i) => {
             if (entry === 'separator') return <div className="menu-dropdown-separator" key={i} role="separator" />;
             if ('header' in entry) return <div className="menu-dropdown-header" key={i}>{entry.header}</div>;
@@ -38,5 +42,5 @@ export const Dropdown = ({ entries, align = 'left', onClose }: DropdownProps) =>
                 </button>
             );
         })}
-    </div>
-);
+    </div>;
+};

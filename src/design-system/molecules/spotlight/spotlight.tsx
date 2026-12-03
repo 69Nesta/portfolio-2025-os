@@ -9,6 +9,7 @@ import { getProjectText, toggleLanguage } from '#/i18n/index.ts';
 import { useDesktop } from '#/desktop/DesktopContext.tsx';
 import { appIcons } from '#/desktop/registry.tsx';
 import { copyToClipboard, openUrl } from '#/desktop/utils.ts';
+import { useLiquidGlass } from '#/desktop/glass.ts';
 
 interface Result {
     id: string;
@@ -28,6 +29,7 @@ export const Spotlight = () => {
     const [query, setQuery] = useState('');
     const [selected, setSelected] = useState(0);
     const inputRef = useRef<HTMLInputElement>(null);
+    const glassRef = useLiquidGlass<HTMLDivElement>({ radius: 26, bevel: 16, scale: 24 });
 
     useEffect(() => inputRef.current?.focus(), []);
 
@@ -82,7 +84,7 @@ export const Spotlight = () => {
 
     return (
         <div className="spotlight-backdrop" onMouseDown={close}>
-            <div className="spotlight" onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKeyDown} role="dialog" aria-label={t('spotlight.placeholder')}>
+            <div className="spotlight" ref={glassRef} onMouseDown={(e) => e.stopPropagation()} onKeyDown={onKeyDown} role="dialog" aria-label={t('spotlight.placeholder')}>
                 <div className="spotlight-input">
                     <svg width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden>
                         <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.3" />

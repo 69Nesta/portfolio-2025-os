@@ -469,6 +469,10 @@ export const en: Messages = {
         fullscreen: 'Full Screen',
         on: 'On',
         off: 'Off',
+        transparency: 'Transparency',
+        liquidUnavailable: 'Liquid Glass needs a Chromium-based browser',
+        glass: { liquid: 'Liquid Glass', blur: 'Frosted blur', solid: 'Reduced transparency' },
+        glassOption: { auto: 'Auto', liquid: 'Liquid', blur: 'Blur', solid: 'Off' },
     },
     spotlight: {
         placeholder: 'Spotlight Search',

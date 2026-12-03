@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { useMediaQuery } from 'react-responsive';
 
 import '#/i18n/index.ts'
+import { initGlass } from '#/desktop/glass.ts'
 
 import '@css/reset.css'
 import '@css/global.scss'
@@ -18,6 +19,8 @@ const AppSelector = () => {
     return isSmallScreen ? <MobileView /> : <MacOS />;
 };
 
+
+initGlass();
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
