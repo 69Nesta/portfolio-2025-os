@@ -57,7 +57,6 @@ export const Spotlight = () => {
         return all.filter((r) => `${r.title} ${r.subtitle ?? ''} ${r.keywords}`.toLowerCase().includes(q));
     }, [all, query]);
 
-    useEffect(() => setSelected(0), [query]);
 
     const close = () => desktop.setSpotlight(false);
     const choose = (r: Result | undefined) => {
@@ -89,7 +88,10 @@ export const Spotlight = () => {
                         <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.3" />
                         <path d="M10 10L13 13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                     </svg>
-                    <input ref={inputRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('spotlight.placeholder')} />
+                    <input ref={inputRef} value={query} onChange={(e) => {
+                        setQuery(e.target.value);
+                        setSelected(0);
+                    }} placeholder={t('spotlight.placeholder')} />
                 </div>
 
                 <div className="spotlight-results">

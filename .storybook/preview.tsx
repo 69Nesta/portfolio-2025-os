@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react-vite";
 import '../src/css/reset.css'
 import '../src/css/global.scss'
 import '../src/i18n/index.ts'
