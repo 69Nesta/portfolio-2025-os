@@ -1,4 +1,5 @@
 import { PropsWithChildren } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import './style.scss'
 
 
@@ -13,6 +14,7 @@ const S = ({bold = false, italic = false, underline = false, children}: PropsWit
 
 
 export const Contact = () => {
+    const { t } = useTranslation();
 
 
 
@@ -27,15 +29,15 @@ export const Contact = () => {
                     </svg>
                 </div>
 
-                <input type={'search'} placeholder={'Rechercher'} name={''} id={''} autoComplete={'off'}/>
+                <input type={'search'} placeholder={t('contact.search')} name={'contact-search'} autoComplete={'off'}/>
             </div>
             <div className={'contact-list-az'}>
                 <span className={'contact-list-az-letter'}>M</span>
                 <hr className={'contact-list-az-hr'}/>
                 <ul className={'contact-list-az-list'}>
-                    <li className={'active'}><a>Mon <S bold>Contact</S></a></li>
-                    <li className={''}><a href={'https://github.com/69Nesta'} target={'_blank'}>Mon <S bold>GitHub</S></a></li>
-                    <li className={''}><a href={'https://linkedin.com/in/romeo-petit'} target={'_blank'}>Mon <S bold>Linkedin</S></a></li>
+                    <li className={'active'}><a><Trans i18nKey="contact.myContact" components={{ b: <S bold /> }} /></a></li>
+                    <li className={''}><a href={'https://github.com/69Nesta'} target={'_blank'} rel="noreferrer"><Trans i18nKey="contact.myGithub" components={{ b: <S bold /> }} /></a></li>
+                    <li className={''}><a href={'https://linkedin.com/in/romeo-petit'} target={'_blank'} rel="noreferrer"><Trans i18nKey="contact.myLinkedin" components={{ b: <S bold /> }} /></a></li>
                 </ul>
             </div>
         </div>
@@ -61,14 +63,14 @@ export const Contact = () => {
                                       d="M21.4544 0.774146C21.0727 0.598162 20.6477 0.5 20.1998 0.5H3.7998C3.32878 0.5 2.8831 0.608555 2.48643 0.802012L10.3936 7.91844C11.1388 8.58918 12.2656 8.60443 13.0287 7.95412L21.4544 0.774146ZM1.08178 2.22854C0.900879 2.61459 0.799805 3.04549 0.799805 3.5V13.5C0.799805 13.9311 0.890736 14.341 1.05447 14.7115L7.81168 8.28546L1.08178 2.22854ZM3.7998 16.5C3.30455 16.5 2.83733 16.38 2.42564 16.1675L9.31279 9.61792C10.7254 10.692 12.6874 10.7055 14.1157 9.64377L21.4377 16.2335C21.0603 16.4047 20.6412 16.5 20.1998 16.5H3.7998ZM22.8829 14.8435C23.0857 14.4393 23.1998 13.983 23.1998 13.5V3.5C23.1998 3.02484 23.0893 2.57548 22.8927 2.1762L15.6581 8.34116L22.8829 14.8435Z"
                                       fill="white"/>
                             </svg>
-                            mail
+                            {t('contact.mail')}
                         </a>
                     </li>
                 </ul>
             </div>
             <div className={'contact-content-body'}>
                 <a href={'mailto:romeo@cheznestor.fr'} className={'contact-content-body-full card card-email'}>
-                    <h4>Email</h4>
+                    <h4>{t('contact.email')}</h4>
                     <span>romeo@cheznestor.fr</span>
                 </a>
                 <div className={'contact-content-body-flex'}>
@@ -84,8 +86,8 @@ export const Contact = () => {
                 <a className={'contact-content-body-full card'}
                    href={'https://www.google.fr/maps/place/Annecy/@45.9008323,5.535645,10z/data=!3m1!4b1!4m6!3m5!1s0x478b8fe55861febb:0x6a90ac32b5ab892b!8m2!3d45.9058956!4d6.1259117!16s%2Fg%2F11bc5n2nv3?entry=ttu&g_ep=EgoyMDI1MDEwOC4wIKXMDSoASAFQAw%3D%3D'}
                    target={'_blank'}>
-                    <h4>Adresse</h4>
-                    <span>France, Haute-Savoie, Annecy - 74000</span>
+                    <h4>{t('contact.address')}</h4>
+                    <span>{t('contact.addressValue')}</span>
                 </a>
             </div>
             <div className={'contact-content-credit'}>

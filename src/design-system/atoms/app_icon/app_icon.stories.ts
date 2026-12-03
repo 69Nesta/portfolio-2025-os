@@ -1,44 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { AppIcon } from './app_icon.tsx';
-
+import WhatsWeb from './icons/WhatsWeb.svg';
 
 const meta = {
     title: 'Atom/AppIcon',
-    component: AppIcon
+    component: AppIcon,
 } satisfies Meta<typeof AppIcon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-
-export const Base: Story = {
-    parameters: {
-        backgrounds: {
-            default: 'wallpaper',
-        },
-    },
-    args: {
-        label: "WhatsWeb",
-        state: 0,
-        iconKey: 'whatsweb',
-        index: 1
-    },
+export const Image: Story = {
+    parameters: { backgrounds: { default: 'wallpaper' } },
+    args: { label: 'WhatsWeb', icon: { src: WhatsWeb }, active: true, index: 0 },
 };
 
-export const Contact: Story = {
-    args: {
-        label: "Contact",
-        state: 1,
-        iconKey: 'contact',
-        index: 2
-    },
-};
-
-export const Spotify: Story = {
-    args: {
-        label: "Spotify",
-        state: 0,
-        iconKey: "whatsweb",
-        index: 3
-    }
+export const Generated: Story = {
+    ...Image,
+    args: { label: 'CuterStik', icon: { glyph: '🎯', from: '#ff7a59', to: '#c2185b' }, active: false, index: 1 },
 };

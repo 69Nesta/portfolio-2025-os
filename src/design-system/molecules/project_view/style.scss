@@ -1,0 +1,52 @@
+.project {
+    &-body-preview {
+        background-size: cover;
+        background-position: top center;
+        border-radius: 6px;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    &-summary {
+        font-size: 1em !important;
+        color: var(--pj-txt-sc);
+        margin-bottom: 18px !important;
+    }
+
+    &-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 40px !important;
+    }
+
+    &-tag {
+        font-size: 0.75em;
+        padding: 3px 9px;
+        border-radius: 100px;
+        background: rgba(123, 116, 253, 0.16);
+        border: 1px solid rgba(123, 116, 253, 0.45);
+        color: #c9c6ff;
+    }
+
+    &-body-section-text + &-body-section-text {
+        margin-top: 10px;
+    }
+
+    &-body-section-images img {
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        background-color: #111 !important;
+    }
+
+    &-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-left: auto;
+
+        a.secondary {
+            background-color: transparent !important;
+            border: 1px solid #7b74fd;
+        }
+    }
+}

@@ -1,6 +1,6 @@
-# Portfolio 2025 — macOS dans le navigateur
+# Portfolio — macOS dans le navigateur
 
-Mon portfolio, pensé comme un bureau **macOS** qui tourne dans le navigateur : barre de menus, Dock, fenêtres déplaçables et redimensionnables, terminal interactif… Chaque projet s'ouvre comme une application.
+Mon portfolio, pensé comme un bureau **macOS** qui tourne dans le navigateur : barre de menus fonctionnelle, Dock, fenêtres déplaçables, Spotlight, terminal interactif… Chaque projet s'ouvre comme une application. Disponible en **français** et en **anglais**.
 
 🔗 **Démo : [portfolio.cheznestor.fr](https://portfolio.cheznestor.fr)**
 
@@ -8,27 +8,32 @@ Mon portfolio, pensé comme un bureau **macOS** qui tourne dans le navigateur : 
 
 ## Aperçu
 
-| Fenêtre projet | Terminal interactif |
+| Fenêtre projet | Terminal |
 | --- | --- |
 | ![Fenêtre projet](docs/screenshots/project-window.png) | ![Terminal](docs/screenshots/terminal.png) |
 
+| Spotlight (`⌘K` / `Ctrl+K`) |
+| --- |
+| ![Spotlight](docs/screenshots/spotlight.png) |
+
 ## Fonctionnalités
 
-- **Bureau façon macOS** : barre de menus avec l'app active et l'horloge, fond d'écran, curseurs personnalisés
-- **Dock** avec infobulles et indicateur des applications ouvertes
-- **Gestionnaire de fenêtres** : déplacement, redimensionnement, mise au premier plan, boutons fermer / réduire / plein écran
-- **Applications projets** : WhatsWeb, Home Server, RootMe, OkNestor — chacune avec sa fiche (contexte, défi, solution, apprentissages)
-- **Terminal** : `help`, `ls`, `cd`, `cat`, `clear`, historique avec ↑ / ↓ et autocomplétion avec Tab
-- **Contact** inspiré de l'app Contacts de macOS, et accès direct au CV
-- **Design system** documenté dans Storybook (atomes / molécules)
+- **Projets** : une app façon Finder qui liste tous mes projets (perso, école 42, archives), avec recherche. Chaque projet s'ouvre dans sa propre fenêtre : résumé, stack, captures et liens.
+- **Gestion des fenêtres** : déplacement, premier plan, fermer / réduire / plein écran ; les apps ouvertes apparaissent dans le Dock.
+- **Barre de menus** : menus Apple, Fichier, Édition, Présentation, Aller, Fenêtre et Aide fonctionnels ; menu de saisie (langue), Wi-Fi, profil, centre de contrôle et date.
+- **Spotlight** : recherche de projets, apps, liens et actions au clavier.
+- **Terminal** : système de fichiers virtuel (`ls`, `cd`, `cat`, `tree`, `pwd`, `open`, `whoami`, `lang`, `history`…), historique avec ↑ / ↓ et complétion avec Tab.
+- **Multilingue** : FR / EN avec [i18next](https://www.i18next.com). La langue se change comme une source de saisie macOS, via le badge `FR` / `EN` de la barre de menus. Détection automatique, choix mémorisé, `?lang=en` dans l'URL.
+- **Écran verrouillé** et **extinction** depuis le menu Apple.
+- **Version mobile** dédiée.
+- **Design system** documenté dans Storybook.
 
 ## Stack
 
-- [React 18](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
-- [Vite](https://vitejs.dev)
+- [React 18](https://react.dev) + [TypeScript](https://www.typescriptlang.org) + [Vite](https://vitejs.dev)
 - [SCSS](https://sass-lang.com)
-- [GSAP](https://gsap.com) pour les animations
-- [interact.js](https://interactjs.io) pour le drag & resize des fenêtres
+- [GSAP](https://gsap.com) (Draggable) pour les fenêtres
+- [i18next](https://www.i18next.com) / react-i18next pour les traductions
 - [Storybook](https://storybook.js.org) pour le design system
 
 ## Lancer le projet
@@ -44,15 +49,22 @@ pnpm storybook        # Storybook sur http://localhost:6006
 
 ```
 src/
+├── data/projects.ts      # liste des projets : liens, stack, images, icônes
+├── i18n/                 # config i18next + traductions (fr.ts, en.ts)
+├── desktop/              # gestionnaire de fenêtres (contexte), registre des apps
 ├── design-system/
-│   ├── atoms/        # icônes d'app, contrôles de fenêtre, items de menu…
-│   ├── molecules/    # app (fenêtre), dock, terminal, contact, window_server
-│   └── projects/     # contenu de chaque projet présenté
-├── assets/           # fond d'écran, polices SF, curseurs
-├── css/              # styles globaux
-└── default_apps.tsx  # applications affichées dans le Dock
+│   ├── atoms/            # icônes, contrôles de fenêtre, items de menu…
+│   └── molecules/        # fenêtre, dock, barre de menus, finder, terminal,
+│                         # spotlight, vue projet, contact…
+├── assets/               # fond d'écran, polices, captures des projets
+├── App.tsx               # le bureau
+└── mobile.tsx            # version mobile
 ```
 
-## Note
+## Ajouter un projet
 
-Projet réalisé fin 2024 / début 2025. Sur mobile, une page « site en construction » s'affiche à la place du bureau.
+1. Ajouter ses métadonnées dans `src/data/projects.ts` (nom, année, icône, stack, liens, images).
+2. Ajouter ses textes dans `src/i18n/locales/fr.ts` et `en.ts`, sous `projects.<slug>`.
+3. Pour l'épingler dans le Dock, ajouter son slug à `dockProjects`.
+
+Il apparaît automatiquement dans l'app Projets, Spotlight, le menu Aller et le terminal (`~/projects/<slug>`).

@@ -1,59 +1,91 @@
-import {PropsWithChildren, useState, useEffect, useRef, MutableRefObject} from "react";
+import { PropsWithChildren, useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { Draggable } from 'gsap/Draggable';
+
 import './style.scss'
 import './style-project.scss'
 import './style-application.scss'
 import './style-contact.scss'
 
-import {Controls} from "@atoms/controls/controls.tsx";
-import {openFullscreen} from "#/lib/fullscreen.tsx";
+import { Controls } from '@atoms/controls/controls.tsx';
+import { toggleFullscreen } from '#/desktop/utils.ts';
 
+gsap.registerPlugin(Draggable);
 
-const ACCEPTED_FULLSCREEN_APP_TYPES: IAppC['type'][] = ['project']
+export type WindowKind = 'project' | 'application' | 'contact';
 
-
-interface IAppC {
-    label: string,
-    uniqueKey: string,
-    state: 0 | 1 | 2,
-    type: 'project' | 'application' | 'contact',
-    onMouseDown?: (e: MutableRefObject<HTMLDivElement | null>) => void,
-    updateState?: (newState: 0 | 1 | 2) => void,
+export interface WindowProps {
+    label: string;
+    /** Used for CSS hooks (`app-id-…`). */
+    uniqueKey: string;
+    kind: WindowKind;
+    minimized?: boolean;
+    focused?: boolean;
+    zIndex?: number;
+    /** Cascade position of the window. */
+    slot?: number;
+    /** Lets the green button put the window content in full screen. */
+    fullscreen?: boolean;
+    className?: string;
+    onFocus?: () => void;
+    onClose?: () => void;
+    onMinimize?: () => void;
 }
 
-export const App = ({label, uniqueKey, state, type, children, onMouseDown = () => {}, updateState = () => {}}: PropsWithChildren<IAppC>) => {
-    const [isVisible, setVisibility] = useState(state === 2);
-
-    const component = useRef<HTMLDivElement | null>(null);
-
-    useEffect(() => {
-        if (!component.current) return
-        setVisibility(state === 2)
-        onMouseDown(component)
-
-    }, [state])
-
+export const App = ({
+    label,
+    uniqueKey,
+    kind,
+    minimized = false,
+    focused = true,
+    zIndex = 100,
+    slot = 0,
+    fullscreen = false,
+    className = '',
+    children,
+    onFocus,
+    onClose,
+    onMinimize,
+}: PropsWithChildren<WindowProps>) => {
+    const windowRef = useRef<HTMLDivElement>(null);
+    const headerRef = useRef<HTMLDivElement>(null);
     const bodyRef = useRef<HTMLDivElement>(null);
 
+    useEffect(() => {
+        if (!windowRef.current || !headerRef.current) return;
 
-    return <div className={`app app-${type} app-id-${uniqueKey} app-i- ${isVisible ? 'active' : ''}`} ref={component} onMouseDown={() => onMouseDown(component)}>
-        <div className={`app-header app-${type}-header`}>
+        const [draggable] = Draggable.create(windowRef.current, {
+            bounds: '.apps-container',
+            trigger: headerRef.current,
+            allowEventDefault: true,
+            zIndexBoost: false,
+        });
+
+        return () => {
+            draggable.kill();
+        };
+    }, []);
+
+    const offset = (slot % 8) * 28;
+
+    return <section
+        className={`app app-${kind} app-id-${uniqueKey} ${minimized ? '' : 'active'} ${focused ? 'focused' : ''} ${className}`}
+        ref={windowRef}
+        style={{ zIndex, top: 16 + offset, left: 16 + offset * 1.4 }}
+        onMouseDown={onFocus}
+        aria-label={label}
+        aria-hidden={minimized}
+    >
+        <div className={`app-header app-${kind}-header`} ref={headerRef}>
             <Controls
-                onClose={() => {
-                    setVisibility(false);
-                    updateState(0)
-                }}
-                onMinimise={() => {
-                    setVisibility(false);
-                    updateState(1)
-                }}
-                onFullScreen={ACCEPTED_FULLSCREEN_APP_TYPES.includes(type) ? () => {
-                    openFullscreen(bodyRef.current)
-                } : undefined}
+                onClose={onClose}
+                onMinimise={onMinimize}
+                onFullScreen={fullscreen ? () => toggleFullscreen(bodyRef.current ?? undefined) : undefined}
             />
-            <div className={`app-header-name app-${type}-header-name unselectable`}>{label}</div>
+            <div className={`app-header-name app-${kind}-header-name unselectable`}>{label}</div>
         </div>
-        <div className={`app-body app-${type}-body app-id-${uniqueKey}-body`} ref={bodyRef}>
+        <div className={`app-body app-${kind}-body app-id-${uniqueKey}-body`} ref={bodyRef}>
             {children}
         </div>
-    </div>
+    </section>
 }

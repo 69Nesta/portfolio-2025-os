@@ -1,4 +1,7 @@
 .window_menu_item {
+    background: none;
+    border: none;
+    white-space: nowrap;
     font-size: .82em;
     font-weight: 400;
 
@@ -22,7 +25,7 @@
 
     transition: all ease-in-out 100ms;
 
-    &:hover {
+    &:hover, &.active {
         background: rgba(0, 0, 0, 0.15);
     }
 

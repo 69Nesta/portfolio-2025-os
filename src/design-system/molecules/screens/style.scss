@@ -1,0 +1,90 @@
+.lock-screen,
+.off-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 30000;
+    border: none;
+    cursor: pointer;
+}
+
+.lock-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 9vh 0 6vh;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.15) url('../../../assets/background.jpg') center/cover;
+    animation: fade-in 250ms ease-out;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        backdrop-filter: blur(24px);
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    > * {
+        position: relative;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    &-date {
+        font-size: 22px;
+        font-weight: 500;
+        text-transform: capitalize;
+    }
+
+    &-time {
+        font-size: 96px;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    &-user {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    &-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    &-hint {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: 0.75;
+    }
+}
+
+.off-screen {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 600ms ease-in;
+
+    span {
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 13px;
+    }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

@@ -9,7 +9,7 @@
     &-body {
         overflow-y: auto;
 
-        max-height: 430px;
+        max-height: max(300px, calc(100vh - 24px - 68px - 90px));
         width: fit-content;
 
 
@@ -42,6 +42,24 @@
 
         &::-webkit-scrollbar-thumb:active {
             background-color: #4B4B4B;
+        }
+    }
+}
+
+.app {
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 150ms ease-out;
+
+    &:not(.focused) {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.4);
+
+        .app-header-name {
+            opacity: 0.6;
+        }
+
+        .controls:not(:hover) .controls-btn.active {
+            background-color: #585A5C;
+            border-color: #585A5C;
         }
     }
 }

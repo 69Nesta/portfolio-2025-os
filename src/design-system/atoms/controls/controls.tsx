@@ -1,15 +1,21 @@
+import type { MouseEvent } from 'react';
 import './style.scss'
 
 interface IControlsProps {
-    onClose?: () => void | undefined,
-    onMinimise?: () => void | undefined,
-    onFullScreen?: () => void | undefined,
+    onClose?: () => void,
+    onMinimise?: () => void,
+    onFullScreen?: () => void,
 }
 
-export const Controls = ({onClose = undefined, onMinimise = undefined, onFullScreen = undefined}: IControlsProps) => {
-    return <div className="controls">
-        <div className={`controls-btn ${onClose ? 'active' : ''}`} onClick={onClose}></div>
-        <div className={`controls-btn ${onMinimise ? 'active' : ''}`} onClick={onMinimise}></div>
-        <div className={`controls-btn ${onFullScreen ? 'active' : ''}`} onClick={onFullScreen}></div>
+const stop = (cb?: () => void) => (e: MouseEvent) => {
+    e.stopPropagation();
+    cb?.();
+};
+
+export const Controls = ({onClose, onMinimise, onFullScreen}: IControlsProps) => {
+    return <div className="controls" onMouseDown={(e) => e.stopPropagation()}>
+        <button type="button" aria-label="close" className={`controls-btn ${onClose ? 'active' : ''}`} onClick={stop(onClose)}></button>
+        <button type="button" aria-label="minimize" className={`controls-btn ${onMinimise ? 'active' : ''}`} onClick={stop(onMinimise)}></button>
+        <button type="button" aria-label="full screen" className={`controls-btn ${onFullScreen ? 'active' : ''}`} onClick={stop(onFullScreen)}></button>
     </div>
 }

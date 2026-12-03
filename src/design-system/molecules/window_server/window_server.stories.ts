@@ -18,15 +18,4 @@ export const Base: Story = {
         },
         layout: 'fullscreen',
     },
-    args: {
-        focusAppName: 'WhatsWeb',
-        menuItems: [
-            { label: 'Fichier' },
-            { label: 'Éditer' },
-            { label: 'Présentation' },
-            { label: 'Aller' },
-            { label: 'Fenêtre' },
-            { label: 'Aide' },
-        ]
-    },
 };
