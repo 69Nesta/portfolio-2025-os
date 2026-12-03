@@ -39,10 +39,10 @@ Mon portfolio, pensé comme un bureau **macOS** qui tourne dans le navigateur : 
 ## Lancer le projet
 
 ```bash
-pnpm install
-pnpm dev              # serveur de dev
-pnpm build            # build de production
-pnpm storybook        # Storybook sur http://localhost:6006
+npm install
+npm run dev           # serveur de dev
+npm run build         # build de production
+npm run storybook     # Storybook sur http://localhost:6006
 ```
 
 ## Structure
