@@ -103,20 +103,30 @@ const projects: Record<string, ProjectText> = {
     telekino: {
         subtitle: 'Remote control for Mac',
         period: 'Sept. – Nov. 2026',
-        summary: 'Control a Mac’s mouse and keyboard from a browser, over WebSocket on the local network.',
+        summary: 'Turn your phone into a remote for your Mac: trackpad, keyboard, media, volume and a one-tap website launcher, all from a browser. No app to install.',
         sections: [
             {
                 title: 'The project',
                 paragraphs: [
-                    'Telekino pairs a browser (phone, tablet…) with a Mac and sends mouse and keyboard actions over a local WebSocket connection.',
+                    'Telekino pairs a phone or tablet browser with a Mac on the local network. Built as a pair, it works as a PWA: add it to the home screen and it behaves like a native remote.',
+                ],
+            },
+            {
+                title: 'Features',
+                items: [
+                    'Trackpad: drag to move the cursor, tap to click, long press to right-click, two fingers to scroll.',
+                    'Keyboard: type text live on the Mac, plus Esc, Tab, arrows, Backspace and Enter.',
+                    'Media and volume: play/pause, previous/next track, seek, volume up/down and mute.',
+                    'Quick launch: open YouTube, Netflix, Spotify, Twitch, Disney+ or any URL in the Mac’s browser, with custom favorites.',
+                    'Several Macs saved and switchable, and a QR code printed in the terminal to open the remote right away.',
                 ],
             },
             {
                 title: 'Tech',
                 items: [
-                    'Rust backend (Axum, Tokio) exposing the WebSocket and serving the frontend.',
-                    'React + TypeScript + Tailwind frontend for pairing and remote control.',
-                    'Token-based device authentication and saved devices in the browser.',
+                    'Rust backend (Axum, Tokio) serving the frontend and a JSON WebSocket protocol; mouse and keyboard driven with enigo.',
+                    'React + TypeScript + Tailwind frontend, with a manifest and service worker for the PWA.',
+                    'Pairing: every new device must be approved from the host terminal, then a token remembers it.',
                 ],
             },
         ],

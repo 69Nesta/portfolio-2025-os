@@ -114,20 +114,30 @@ const projects: Record<string, ProjectText> = {
     telekino: {
         subtitle: 'Télécommande pour Mac',
         period: 'Sept. – Nov. 2026',
-        summary: 'Contrôler la souris et le clavier d’un Mac depuis un navigateur, en WebSocket sur le réseau local.',
+        summary: 'Transformer son téléphone en télécommande pour Mac : trackpad, clavier, médias, volume et lancement de sites en un geste, depuis un navigateur. Aucune application à installer.',
         sections: [
             {
                 title: 'Le projet',
                 paragraphs: [
-                    'Telekino permet d’appairer un navigateur (téléphone, tablette…) avec un Mac et d’envoyer des actions souris et clavier via une connexion WebSocket locale.',
+                    'Telekino appaire le navigateur d’un téléphone ou d’une tablette avec un Mac sur le réseau local. Réalisé en binôme, il fonctionne en PWA : ajouté à l’écran d’accueil, il se comporte comme une vraie télécommande.',
+                ],
+            },
+            {
+                title: 'Fonctionnalités',
+                items: [
+                    'Trackpad : glisser pour déplacer le curseur, toucher pour cliquer, appui long pour le clic droit, deux doigts pour défiler.',
+                    'Clavier : saisie en direct sur le Mac, plus les touches Échap, Tab, flèches, Retour arrière et Entrée.',
+                    'Médias et volume : lecture/pause, piste précédente/suivante, avance/retour, volume +/- et sourdine.',
+                    'Lancement rapide : ouvrir YouTube, Netflix, Spotify, Twitch, Disney+ ou n’importe quelle URL dans le navigateur du Mac, avec des favoris personnalisés.',
+                    'Plusieurs Mac enregistrés et interchangeables, et un QR code affiché dans le terminal pour ouvrir la télécommande directement.',
                 ],
             },
             {
                 title: 'Technique',
                 items: [
-                    'Backend Rust (Axum, Tokio) qui expose le WebSocket et sert le frontend.',
-                    'Frontend React + TypeScript + Tailwind pour l’appairage et la télécommande.',
-                    'Authentification des appareils par jeton et mémorisation des appareils dans le navigateur.',
+                    'Backend Rust (Axum, Tokio) qui sert le frontend et un protocole WebSocket en JSON ; souris et clavier pilotés avec enigo.',
+                    'Frontend React + TypeScript + Tailwind, avec manifest et service worker pour la PWA.',
+                    'Appairage : chaque nouvel appareil doit être approuvé depuis le terminal de l’hôte, puis un jeton le mémorise.',
                 ],
             },
         ],

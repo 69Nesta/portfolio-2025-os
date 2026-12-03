@@ -10,6 +10,9 @@ import HarMain from '@assets/projects/har/main.jpg';
 import HarFilter from '@assets/projects/har/filter.jpg';
 import NaimIpad from '@assets/projects/naim/ipad.jpg';
 import NaimIphone from '@assets/projects/naim/iphone.jpg';
+import TelekinoHero from '@assets/projects/telekino/hero.jpg';
+import TelekinoPairing from '@assets/projects/telekino/pairing.jpg';
+import TelekinoFavorites from '@assets/projects/telekino/favorites.jpg';
 import CallMeMaybeHelp from '@assets/projects/callmemaybe/help.jpg';
 import OkNestorBanner from '@assets/projects/oknestor/banner.png';
 import OkNestor1 from '@assets/projects/oknestor/image_1.png';
@@ -116,12 +119,13 @@ export const projects: Project[] = [
         year: 2026,
         category: 'perso',
         icon: { glyph: '🖱️', from: '#b388ff', to: '#4527a0' },
-        tags: ['Rust', 'Axum', 'React', 'WebSocket', 'Tailwind'],
+        tags: ['Rust', 'Axum', 'React', 'WebSocket', 'PWA', 'Tailwind'],
         links: [
             { kind: 'site', url: 'https://telekino.vercel.app' },
             { kind: 'repo', url: gh('telekino') },
         ],
-        images: [],
+        banner: TelekinoHero,
+        images: [TelekinoPairing, TelekinoFavorites],
     },
     {
         slug: 'naim',
@@ -261,7 +265,7 @@ export const projects: Project[] = [
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 /** Projects pinned in the Dock. */
-export const dockProjects = ['rag', 'pakman', 'flyin', 'whatsweb', 'oknestor'];
+export const dockProjects = ['telekino', 'rag', 'pakman', 'whatsweb', 'oknestor'];
 
 /** Projects made in 2023 or before are shown in the "Archives" folder. */
 export const isArchived = (p: Project) => p.year <= 2023;
