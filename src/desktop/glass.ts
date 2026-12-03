@@ -190,7 +190,10 @@ interface LiquidOptions {
     bevel?: number;
     /** Max displacement, in px. */
     scale?: number;
-    /** Blur and saturation applied on top of the refraction. */
+    /**
+     * Frosting, in px. Keep it high on panels that float over windows (menus, Spotlight):
+     * with little blur, the edges of whatever is behind stay sharp and read as a shadow.
+     */
     blur?: number;
     saturate?: number;
 }
@@ -199,7 +202,7 @@ interface LiquidOptions {
  * Gives an element the liquid material when the liquid tier is active. Otherwise it leaves
  * the element alone and the CSS blur / solid tiers apply.
  */
-export const useLiquidGlass = <T extends HTMLElement>({ radius, bevel = 16, scale = 28, blur = 3, saturate = 170 }: LiquidOptions) => {
+export const useLiquidGlass = <T extends HTMLElement>({ radius, bevel = 16, scale = 28, blur = 32, saturate = 170 }: LiquidOptions) => {
     const ref = useRef<T>(null);
     const { level: current } = useGlass();
 
@@ -213,33 +216,70 @@ export const useLiquidGlass = <T extends HTMLElement>({ radius, bevel = 16, scal
         filter.setAttribute('color-interpolation-filters', 'sRGB');
         filter.setAttribute('filterUnits', 'userSpaceOnUse');
         filter.setAttribute('primitiveUnits', 'userSpaceOnUse');
+        // Two map slots, swapped only once the new map is decoded. Chrome loads an feImage
+        // asynchronously: a missing map for even one frame shifts the whole backdrop by
+        // scale / 2 and leaves a dark band along the edges.
         filter.innerHTML = `
-            <feImage result="map" preserveAspectRatio="none" x="0" y="0"/>
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>`;
+            <feImage result="map-a" preserveAspectRatio="none" x="0" y="0"/>
+            <feImage result="map-b" preserveAspectRatio="none" x="0" y="0"/>
+            <feDisplacementMap in="SourceGraphic" in2="map-a" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>`;
         host().appendChild(filter);
+        const [mapA, mapB, displace] = Array.from(filter.children);
 
         let size = '';
+        let active: Element | null = null;
+        let version = 0;
+        let timer = 0;
+        let disposed = false;
+
+        const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const regenerate = async (w: number, h: number) => {
+            const v = ++version;
+            const url = displacementMap(w, h, radius, bevel);
+            const target = active === mapA ? mapB : mapA;
+            target.setAttribute('href', url);
+            try {
+                const img = new Image();
+                img.src = url;
+                await img.decode();
+            } catch { /* the swap below still happens */ }
+            await nextFrame();
+            if (disposed || v !== version) return;
+
+            displace.setAttribute('in2', target.getAttribute('result')!);
+            active = target;
+            // Turn the refraction on only once a map is there (plain CSS blur until then)
+            if (!el.classList.contains('liquid')) {
+                el.style.backdropFilter = `blur(${blur}px) url(#${id}) saturate(${saturate}%)`;
+                el.classList.add('liquid');
+            }
+        };
+
         const update = () => {
             const w = Math.round(el.offsetWidth);
             const h = Math.round(el.offsetHeight);
             if (!w || !h || `${w}x${h}` === size) return;
             size = `${w}x${h}`;
-            for (const node of [filter, filter.firstElementChild!]) {
+            // Resize right away: the current map is stretched (its middle is neutral anyway)
+            for (const node of [filter, mapA, mapB]) {
                 node.setAttribute('x', '0');
                 node.setAttribute('y', '0');
                 node.setAttribute('width', String(w));
                 node.setAttribute('height', String(h));
             }
-            filter.firstElementChild!.setAttribute('href', displacementMap(w, h, radius, bevel));
+            // …and draw an exact one once the size settles (e.g. Spotlight while typing)
+            clearTimeout(timer);
+            if (!active) void regenerate(w, h);
+            else timer = window.setTimeout(() => void regenerate(w, h), 150);
         };
         update();
         const observer = new ResizeObserver(update);
         observer.observe(el);
 
-        el.style.backdropFilter = `url(#${id}) blur(${blur}px) saturate(${saturate}%)`;
-        el.classList.add('liquid');
-
         return () => {
+            disposed = true;
+            clearTimeout(timer);
             observer.disconnect();
             filter.remove();
             el.style.backdropFilter = '';

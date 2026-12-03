@@ -18,7 +18,7 @@ export interface DockProps {
 
 export const Dock = ({groups}: DockProps) => {
     let index = 0;
-    const bgRef = useLiquidGlass<HTMLDivElement>({ radius: 22, bevel: 18, scale: 30 });
+    const bgRef = useLiquidGlass<HTMLDivElement>({ radius: 22, bevel: 18, scale: 30, blur: 8 });
 
     return <nav className="dock">
             <div className="dock-bg" ref={bgRef}></div>
