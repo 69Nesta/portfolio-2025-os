@@ -59,6 +59,17 @@ npm run build         # build de production
 npm run storybook     # Storybook sur http://localhost:6006
 ```
 
+Ou avec `make` (installe les dépendances si besoin) :
+
+| Commande | Action |
+| --- | --- |
+| `make dev` | serveur de dev |
+| `make` / `make build` | build de production |
+| `make re` | supprime l'ancien build et les caches, puis rebuild |
+| `make clean` | supprime `dist`, `storybook-static` et les caches Vite / TypeScript |
+| `make preview` | build puis aperçu du build |
+| `make lint` | ESLint |
+
 ## Structure
 
 ```
