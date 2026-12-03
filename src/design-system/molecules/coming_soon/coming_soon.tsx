@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import './style.scss';
-import DocumentIcon from '@atoms/app_icon/icons/Documents.png';
+import DocumentIcon from '@atoms/app_icon/icons/PDF.png';
 import { useDesktop } from '#/desktop/DesktopContext.tsx';
 
 /** Placeholder shown in place of the resume until it is ready. */

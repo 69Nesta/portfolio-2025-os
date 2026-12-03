@@ -14,7 +14,7 @@ import type { WindowId } from './DesktopContext.tsx';
 import FolderIcon from '@atoms/app_icon/icons/Folder.png';
 import TerminalIcon from '@atoms/app_icon/icons/Terminal.png';
 import ContactIcon from '@atoms/app_icon/icons/Contact.png';
-import DocumentIcon from '@atoms/app_icon/icons/Documents.png';
+import DocumentIcon from '@atoms/app_icon/icons/PDF.png';
 
 export const appIcons = {
     projects: { src: FolderIcon, bleed: true },
