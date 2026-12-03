@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useMediaQuery } from 'react-responsive';
 
@@ -9,14 +9,15 @@ import '@css/reset.css'
 import '@css/global.scss'
 // import '@css/cursors.scss'
 
-import MacOS from './App.tsx'
-import MobileView from './mobile.tsx';
+// Each device only downloads its own view (the desktop one pulls in GSAP, the mobile one doesn't)
+const MacOS = lazy(() => import('./App.tsx'));
+const MobileView = lazy(() => import('./mobile.tsx'));
 
 // eslint-disable-next-line react-refresh/only-export-components
 const AppSelector = () => {
     const isSmallScreen = useMediaQuery({ maxWidth: 840 });
 
-    return isSmallScreen ? <MobileView /> : <MacOS />;
+    return <Suspense fallback={null}>{isSmallScreen ? <MobileView /> : <MacOS />}</Suspense>;
 };
 
 

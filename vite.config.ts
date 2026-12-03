@@ -19,6 +19,22 @@ export default defineConfig({
         },
     },
 
+    build: {
+        rolldownOptions: {
+            output: {
+                // Libraries in their own chunks: smaller entry, and cached across deploys
+                codeSplitting: {
+                    groups: [
+                        { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+                        { name: 'gsap', test: /node_modules[\\/]gsap[\\/]/ },
+                        { name: 'i18n', test: /node_modules[\\/](i18next|react-i18next|i18next-browser-languagedetector|html-parse-stringify|void-elements)[\\/]/ },
+                        { name: 'date-fns', test: /node_modules[\\/]date-fns[\\/]/ },
+                    ],
+                },
+            },
+        },
+    },
+
     css: {
         preprocessorOptions: {
             scss: {
