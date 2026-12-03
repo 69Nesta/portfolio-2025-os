@@ -480,6 +480,10 @@ export const fr = {
         fullscreen: 'Plein écran',
         on: 'Activé',
         off: 'Désactivé',
+        transparency: 'Transparence',
+        liquidUnavailable: 'Liquid Glass nécessite un navigateur basé sur Chromium',
+        glass: { liquid: 'Liquid Glass', blur: 'Flou dépoli', solid: 'Transparence réduite' },
+        glassOption: { auto: 'Auto', liquid: 'Liquid', blur: 'Flou', solid: 'Non' },
     },
     spotlight: {
         placeholder: 'Recherche Spotlight',

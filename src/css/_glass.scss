@@ -1,0 +1,59 @@
+// Glass material, in three tiers picked at runtime on <html data-glass="…"> (see desktop/glass.ts):
+//   liquid → clear glass, refraction set inline by useLiquidGlass(), plus the `.liquid` class
+//   blur   → frosted glass (default, also used before JS runs)
+//   solid  → no backdrop-filter, near opaque
+//
+// $tint:   fill over the blurred backdrop in the blur tier
+// $clear:  fill in the liquid tier (lighter: the refraction already reads as glass)
+// $solid:  fill in the solid tier
+// $dark:   dark material (dark rims instead of white ones)
+@mixin glass(
+    $tint: rgba(255, 255, 255, 0.28),
+    $clear: rgba(255, 255, 255, 0.12),
+    $solid: rgba(240, 240, 240, 0.97),
+    $blur: 30px,
+    $saturate: 180%,
+    $shadow: 0 8px 30px rgba(0, 0, 0, 0.18),
+    $dark: false
+) {
+    $rim: rgba(255, 255, 255, 0.7);
+    $rim-soft: rgba(255, 255, 255, 0.25);
+    $edge: rgba(0, 0, 0, 0.12);
+    @if $dark {
+        $rim: rgba(255, 255, 255, 0.18);
+        $rim-soft: rgba(255, 255, 255, 0.06);
+        $edge: rgba(0, 0, 0, 0.5);
+    }
+
+    background-color: $tint;
+    // Soft specular sheen falling from the top edge
+    background-image: linear-gradient(180deg, $rim-soft 0%, rgba(255, 255, 255, 0) 45%);
+    -webkit-backdrop-filter: blur($blur) saturate($saturate);
+    backdrop-filter: blur($blur) saturate($saturate);
+    border: 0.5px solid $edge;
+    box-shadow:
+        // Bright rim along the top, dimmer at the bottom: light coming from above
+        inset 0 1px 0 0 $rim,
+        inset 0 -1px 0 0 $rim-soft,
+        inset 0 0 0 1px $rim-soft,
+        $shadow;
+
+    &.liquid {
+        background-color: $clear;
+        box-shadow:
+            inset 0 1px 0.5px 0 $rim,
+            inset 1px 0 0.5px 0 $rim-soft,
+            inset -1px 0 0.5px 0 $rim-soft,
+            inset 0 -1px 0.5px 0 $rim-soft,
+            inset 0 0 12px 0 $rim-soft,
+            $shadow;
+    }
+
+    :root[data-glass='solid'] & {
+        background-color: $solid;
+        background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: inset 0 1px 0 0 $rim-soft, $shadow;
+    }
+}

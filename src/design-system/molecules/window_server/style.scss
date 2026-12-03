@@ -1,11 +1,19 @@
+@use '../../../css/glass' as *;
+
 .window-server {
     position: relative;
     z-index: 10000;
 
     height: 24px;
     width: 100dvw;
-    background: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(100px);
+    // macOS 26+: the menu bar has no background, it sits right on the wallpaper
+    background: transparent;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+
+    :root[data-glass='solid'] & {
+        background: rgba(240, 240, 240, 0.97);
+        text-shadow: none;
+    }
 
     display: flex;
     justify-content: space-between;
@@ -30,7 +38,6 @@
 
 .menu-dropdown {
     position: absolute;
-    top: 24px;
     left: 0;
     min-width: 220px;
     padding: 5px;
@@ -38,12 +45,14 @@
     display: flex;
     flex-direction: column;
 
-    background: rgba(236, 236, 236, 0.82);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
-    border-radius: 7px;
-    border: 0.5px solid rgba(0, 0, 0, 0.2);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+    top: 28px;
+    border-radius: 14px;
+    @include glass(
+        $tint: rgba(246, 246, 246, 0.62),
+        $clear: rgba(250, 250, 250, 0.5),
+        $blur: 40px,
+        $shadow: 0 12px 36px rgba(0, 0, 0, 0.22)
+    );
 
     font-size: 13px;
     color: #1d1d1f;
@@ -60,7 +69,7 @@
         align-items: center;
         gap: 4px;
         padding: 3px 8px 3px 4px;
-        border-radius: 4px;
+        border-radius: 8px;
         border: none;
         background: none;
         color: inherit;
@@ -138,8 +147,9 @@
 }
 
 .control-center {
-    width: 290px;
+    width: 310px;
     padding: 10px;
+    border-radius: 24px;
     gap: 8px;
 
     &-tile {
@@ -147,10 +157,10 @@
         flex-direction: column;
         gap: 8px;
         padding: 10px;
-        border-radius: 12px;
+        border-radius: 18px;
         border: none;
-        background: rgba(255, 255, 255, 0.55);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.4);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.08);
         color: inherit;
         text-align: left;
 
@@ -190,14 +200,14 @@
     &-segment {
         display: flex;
         padding: 2px;
-        border-radius: 8px;
+        border-radius: 100px;
         background: rgba(0, 0, 0, 0.08);
 
         button {
             flex: 1;
             padding: 4px 0;
             border: none;
-            border-radius: 6px;
+            border-radius: 100px;
             background: none;
             color: inherit;
             font-size: 12px;
@@ -215,4 +225,9 @@
 @keyframes menu-in {
     from { opacity: 0; transform: translateY(-2px); }
     to { opacity: 1; transform: none; }
+}
+
+.control-center .control-center-segment button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }

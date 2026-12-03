@@ -1,5 +1,6 @@
 import { AppIcon } from '@atoms/app_icon/app_icon.tsx'
 import type { ProjectIcon } from '#/data/projects.ts';
+import { useLiquidGlass } from '#/desktop/glass.ts';
 
 import './style.scss'
 
@@ -17,9 +18,10 @@ export interface DockProps {
 
 export const Dock = ({groups}: DockProps) => {
     let index = 0;
+    const bgRef = useLiquidGlass<HTMLDivElement>({ radius: 22, bevel: 18, scale: 30 });
 
     return <nav className="dock">
-            <div className="dock-bg"></div>
+            <div className="dock-bg" ref={bgRef}></div>
             <div className="dock-apps">
                 {groups.map((group, iG) =>
                     <div className='apps-group' key={iG}>

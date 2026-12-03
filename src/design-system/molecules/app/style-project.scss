@@ -1,3 +1,5 @@
+@use '../../../css/glass' as *;
+
 .app-project {
     position: absolute;
 
@@ -14,10 +16,14 @@
     display: flex;
     flex-direction: column;
 
-    border: 1px solid #929292;
-
-    background: rgba(10, 10, 29, 0.85);
-    backdrop-filter: blur(30px);
+    @include glass(
+        $tint: rgba(10, 10, 29, 0.72),
+        $clear: rgba(10, 10, 29, 0.72),
+        $solid: rgb(18, 18, 34),
+        $blur: 30px,
+        $shadow: 0 22px 60px rgba(0, 0, 0, 0.45),
+        $dark: true
+    );
 
     width: fit-content;
 

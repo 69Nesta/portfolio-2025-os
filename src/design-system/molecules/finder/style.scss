@@ -1,3 +1,5 @@
+@use '../../../css/glass' as *;
+
 .app-finder .app-contact-header {
     width: 200px;
     z-index: 2;
@@ -16,9 +18,15 @@
         width: var(--finder-sidebar-w);
         flex-shrink: 0;
         padding: 52px 10px 10px;
-        background: rgba(44, 44, 46, 0.92);
-        backdrop-filter: blur(30px);
-        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        @include glass(
+            $tint: rgba(44, 44, 46, 0.6),
+            $clear: rgba(44, 44, 46, 0.6),
+            $solid: rgb(44, 44, 46),
+            $blur: 30px,
+            $shadow: none,
+            $dark: true
+        );
+        border-width: 0 1px 0 0;
 
         &-title {
             font-size: 11px;
